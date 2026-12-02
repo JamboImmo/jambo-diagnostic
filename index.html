@@ -280,32 +280,35 @@
   .tkick{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--blue-deep);margin:0 0 4px;}
   .ttitle{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(19px,2.2vw,23px);letter-spacing:-.01em;line-height:1.15;margin:0 0 6px;}
   .ttext{font-size:13.5px;color:var(--ink-soft);margin:0;}
-  .zgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);padding-top:10px;margin-top:2px;}
-  .zl{display:block;font-size:11.5px;font-weight:600;color:var(--ink-soft);line-height:1.25;}
-  .zt{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:16px;line-height:1.15;margin-top:4px;color:var(--ink);}
+  .zgrid{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line);margin-top:10px;}
+  .zc{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);}
+  .zc:last-child{border-bottom:0;padding-bottom:0;}
+  .zt i{font-style:normal;font-weight:600;font-size:13px;color:var(--ink-soft);margin-left:4px;}
+  .zl{display:block;font-size:14px;font-weight:600;color:var(--ink);line-height:1.25;}
+  .zt{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:16px;line-height:1.15;color:var(--blue-deep);text-align:right;white-space:nowrap;}
   .zs{display:block;font-size:12px;color:var(--ink-soft);margin-top:2px;}
   .res-jambo{font-size:18px;line-height:1.5;color:var(--ink);margin:14px 0 0;max-width:62ch;}
   .res-dream{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(23px,3.6vw,32px);letter-spacing:-.015em;line-height:1.18;margin:32px 0 0;max-width:38ch;color:var(--ink);}
-  .res-next{margin:28px 0 0;padding:20px 22px;background:var(--tint);border:1px solid var(--line);border-left:5px solid var(--blue-deep);border-radius:14px;}
+  .res-next{margin:20px 0 0;padding:16px 20px;background:var(--tint);border:1px solid var(--line);border-left:5px solid var(--blue-deep);border-radius:14px;}
   .next-t{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(20px,3vw,26px);letter-spacing:-.01em;line-height:1.15;color:var(--ink);}
-  .next-d{display:block;font-size:16px;color:var(--ink-soft);margin-top:6px;max-width:62ch;}
+  .next-d{display:block;font-size:15px;color:var(--ink-soft);margin-top:4px;max-width:62ch;}
   .proof{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 0;}
   .proof.single{grid-template-columns:minmax(0,340px);}
   .pill{background:var(--white);border:1.5px solid #C9DDF7;border-radius:14px;padding:14px 18px;box-shadow:var(--shadow);}
   .pill b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(22px,3vw,28px);letter-spacing:-.01em;line-height:1.1;color:var(--blue-deep);}
   .pill span{display:block;font-size:13.5px;color:var(--ink-soft);margin-top:4px;}
-  @media(max-width:640px){ .proof{grid-template-columns:1fr;} }
+  @media(max-width:640px){ .pill{padding:10px 12px;} .pill b{font-size:22px;} .pill span{font-size:12.5px;line-height:1.3;} }
   .trio-note{font-size:12px;color:var(--ink-soft);margin:12px 0 0;line-height:1.5;max-width:80ch;}
   .trio .tcard.wide .ttitle{margin-bottom:8px;}
   @media(max-width:640px){
     .trio .tcard.wide{display:block;}
-    .trio .tcard.wide .pimg{aspect-ratio:16/9;min-height:0;}
+    .trio .tcard.wide .pimg{aspect-ratio:21/9;min-height:0;}
   }
   @media(max-width:640px){
     .trio{grid-template-columns:1fr;gap:12px;}
     .trio.single{grid-template-columns:1fr;}
     .tcard{display:grid;grid-template-columns:104px 1fr;align-items:center;}
-    .pimg{aspect-ratio:auto;align-self:stretch;min-height:104px;}
+    .pimg{aspect-ratio:auto;align-self:stretch;min-height:76px;}
     .tbody{padding:12px 14px;}
   }
   .sentnote{font-size:13px;color:var(--ink-soft);margin-top:14px;}
@@ -996,7 +999,7 @@ function esc(t){ return String(t).replace(/[&<>"]/g, c => ({ '&':'&amp;', '<':'&
 function tcard(photo, svg, alt, kick, title, text){
   const img = photo ? '<img src="' + esc(photo) + '" alt="' + esc(alt) + '" loading="lazy">' : svg;
   return '<div class="tcard"><div class="pimg">' + img + '</div><div class="tbody">' +
-         '<p class="tkick">' + esc(kick) + '</p><p class="ttitle">' + esc(title) + '</p><p class="ttext">' + esc(text) + '</p></div></div>';
+         '<p class="tkick">' + esc(kick) + '</p><p class="ttitle">' + esc(title) + '</p>' + (text ? '<p class="ttext">' + esc(text) + '</p>' : '') + '</div></div>';
 }
 
 /* Bloc « le bien » : ce que le budget permet selon la zone */
@@ -1009,7 +1012,7 @@ function typePourSurface(m2){
   return "T5 / maison";
 }
 
-const ZONE_COURT = ["Île-de-France", "Grande ville", "Petite ville"];
+const ZONE_COURT = ["Île-de-France", "Grande ville de province", "Petite ville de province"];
 
 function zonesPour(budget){
   return CONFIG.zones.map((z, i) => {
@@ -1022,25 +1025,22 @@ function zonesPour(budget){
 
 function bloc1(budget, potentiel){
   const cols = zonesPour(budget).map(z =>
-    '<div class="zc"><span class="zl">' + esc(z.nom) + '</span><span class="zt">' + esc(z.type) + '</span><span class="zs">' + esc(z.surf) + '</span></div>').join('');
+    '<div class="zc"><span class="zl">' + esc(z.nom) + '</span><span class="zt">' + esc(z.type) + ' <i>' + esc(z.surf) + '</i></span></div>').join('');
   const img = CONFIG.photos.bien ? '<img src="' + esc(CONFIG.photos.bien) + '" alt="Un intérieur lumineux" loading="lazy">' : SVG.immeuble;
   return '<div class="tcard wide"><div class="pimg">' + img + '</div><div class="tbody">' +
-         '<p class="tkick">' + (potentiel ? 'Ton potentiel' : 'Le bien') + '</p><p class="ttitle">On recherche ton bien</p><div class="zgrid">' + cols + '</div>' +
+         '<p class="tkick">' + (potentiel ? 'Ton potentiel' : 'Le bien') + '</p><p class="ttitle">On recherche ton bien</p><p class="ttext">Avec ton budget, tu peux viser :</p><div class="zgrid">' + cols + '</div>' +
          (potentiel ? '<p class="ttext" style="margin-top:10px;">Si tes crédits n\'étaient plus un frein, ton budget pourrait atteindre environ ' + eur(budget) + '.</p>' : '') +
          '</div></div>';
 }
 
 function noteZones(){
-  const z = CONFIG.zones;
-  return "<b>" + esc(z[0].nom) + "</b> " + esc(z[0].precis) + " · <b>Grande ville de province</b> " + esc(z[1].precis) +
-         ", hors Lyon, Marseille, Bordeaux et Côte d'Azur · <b>Petite ville de province</b>. " +
-         "Exemples indicatifs. On regarde ensemble où ton budget te mène.";
+  return "Exemples indicatifs, selon les prix moyens du marché.";
 }
 
 /* Pastilles de preuve sociale (confirmation, pas argument) */
 function proofHtml(isC){
-  const p1 = '<div class="pill"><b>+300</b><span>personnes accompagnées vers l\'achat, via nos ateliers et nos accompagnements</span></div>';
-  const p2 = '<div class="pill"><b>Dès 3 mois</b><span>pour devenir propriétaire, une fois ton projet validé et pris en charge</span></div>';
+  const p1 = '<div class="pill"><b>+300</b><span>personnes accompagnées</span></div>';
+  const p2 = '<div class="pill"><b>Dès 3 mois</b><span>pour devenir propriétaire, projet validé</span></div>';
   return isC ? p1 : p1 + p2;
 }
 
@@ -1064,10 +1064,8 @@ function renderTrio(key, d, r, budgetZ, afficherZones, potentiel){
     box.innerHTML =
       b1 +
       tcard(CONFIG.photos.financement, SVG.dossier, "Des pièces empilées devant une maison miniature", "Le financement",
-            "On te trouve le meilleur financement",
-            "Un courtier s'occupe de ton dossier de prêt et te trouve les meilleures conditions, dans les meilleurs délais.") +
-      tcard(CONFIG.photos.accompagnement, SVG.cle, "Les clés de ton futur bien", "L'accompagnement", "Un interlocuteur dédié",
-            "Il active pour toi toute une équipe d'experts, à chaque étape : recherches, démarches et, même après la signature, travaux, mise en location… Tu n'as qu'un seul contact.");
+            "On te trouve le meilleur financement", "") +
+      tcard(CONFIG.photos.accompagnement, SVG.cle, "Les clés de ton futur bien", "L'accompagnement", "Un interlocuteur dédié", "");
   }
   note.innerHTML = noteZones();
   note.hidden = !afficherZones;
@@ -1220,7 +1218,6 @@ function renderResult(cls, d, payload, r){
   let recap = '';
   if (!isC && r.valid){
     recap += '<div class="chip">Capacité d\'emprunt' + (r.creditsLimitent ? ' <small>(hors crédits en cours)</small>' : '') + '<b>' + eur(r.dispCapital) + '</b></div>';
-    if (d.apport > 0) recap += '<div class="chip">Apport<b>' + eur(d.apport) + '</b></div>';
   }
   $('resRecap').innerHTML = recap;
 
@@ -1248,7 +1245,7 @@ function renderResult(cls, d, payload, r){
   /* Ce que Jambo prend en charge (A et B) */
   const jb = $('resJambo');
   jb.textContent = isC ? '' : liaisonText(d);
-  jb.hidden = isC || !jb.textContent;
+  jb.hidden = true;
   $('resJamboWrap').hidden = isC;
 
   renderTrio(key, d, r, budgetZ, afficherZones, potentiel);
@@ -1301,14 +1298,15 @@ function renderResult(cls, d, payload, r){
       cta2.hidden = false;
     }
   } else {
-    next.innerHTML = '<span class="next-t">Prochaine étape : un appel gratuit de ' + CONFIG.dureeAppel + '</span>' +
-                     '<span class="next-d">On fait le point sur ton profil et on vérifie ensemble si on peut prendre ton projet en charge, clé en main, de A à Z.</span>';
+    next.innerHTML = '<span class="next-t">Prochaine étape</span>' +
+                     '<span class="next-d">On fait le point sur ton profil et on vérifie ensemble si on peut prendre ton projet en charge.</span>';
     next.hidden = false;
     cta.textContent = "Réserver mon appel gratuit";
     cta.href = CONFIG.urlRdv ||
       mailto('Rendez-vous — ' + prenom + ' (profil ' + key + ')', 'Bonjour, je souhaite prendre rendez-vous suite à mon diagnostic (profil ' + key + '). ' + prenom + ' ' + payload.nom + ' · ' + payload.telephone);
-    $('resSub').textContent = "Gratuit · " + CONFIG.dureeAppel + " · sans engagement";
+    $('resSub').textContent = "";
   }
+  $('resSub').hidden = !$('resSub').textContent;
 
 
   const tb = $('testBox');
