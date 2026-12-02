@@ -411,7 +411,7 @@
 
   <!-- ===================== PROJET : QUESTIONS → COORDONNÉES → RÉSULTAT ===================== -->
   <section class="card" id="projet" aria-labelledby="projet-title" hidden>
-    <div class="contact-head">
+    <div class="contact-head" id="projetHead">
       <span class="emo" aria-hidden="true">🤎</span>
       <div>
         <h2 id="projet-title">Faisons le point sur ton projet</h2>
@@ -504,7 +504,6 @@
         <a class="cta ghost" id="resCta2" target="_blank" rel="noopener" hidden></a>
       </div>
       <p class="res-sub2" id="resSub"></p>
-      <p class="sentnote" id="sentNote" hidden>✅ Tes informations ont bien été transmises à l'équipe Jambo Immo.</p>
       <div class="testbox" id="testBox" hidden></div>
     </div>
   </section>
@@ -810,7 +809,7 @@ const answers = {};
 let qIdx = 0;
 const actives = () => QUESTIONS.filter(q => !q.onlyIf || q.onlyIf());   // la question loyer n'apparaît que pour le moteur « loyer »
 
-function show(id){ ['stepQuiz','stepCoords','stepResult'].forEach(s => { $(s).hidden = (s !== id); }); }
+function show(id){ ['stepQuiz','stepCoords','stepResult'].forEach(s => { $(s).hidden = (s !== id); }); $('projetHead').hidden = (id === 'stepResult'); }
 
 function renderQuestion(){
   const list = actives();
@@ -1311,7 +1310,6 @@ function renderResult(cls, d, payload, r){
     $('resSub').textContent = "Gratuit · " + CONFIG.dureeAppel + " · sans engagement";
   }
 
-  $('sentNote').hidden = !CONFIG.formEndpoint;
 
   const tb = $('testBox');
   if (!CONFIG.formEndpoint){
