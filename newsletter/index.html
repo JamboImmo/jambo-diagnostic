@@ -332,7 +332,7 @@
     <h2>Confirme ton inscription</h2>
     <p class="hint">En cliquant, tu acceptes de recevoir les conseils et actualités de Jambo Immo par e-mail. Tu peux te désinscrire à tout moment.</p>
     <div class="hp"><label>Ne pas remplir <input type="text" id="website" tabindex="-1" autocomplete="off" /></label></div>
-    <button type="button" class="cta" id="send">Je m'inscris à la newsletter</button>
+    <button type="button" class="cta" id="send">Recevoir les conseils Jambo</button>
     <p class="sentnote" id="badLink" hidden style="color:var(--alert);">Ce lien n'est pas valide. Ouvre-le depuis l'e-mail de ton diagnostic, ou écris-nous à contact@jamboimmo.com.</p>
     <p class="sentnote" id="fail" hidden style="color:var(--alert);">Oups, l'inscription n'a pas fonctionné. Réessaie dans un instant, ou écris-nous à contact@jamboimmo.com.</p>
   </section>
@@ -364,7 +364,7 @@ $('send').onclick = async () => {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     $('doneName').textContent = PRENOM;
     $('formCard').hidden = true; $('doneCard').hidden = false;
-  }catch(e){ btn.disabled = false; btn.textContent = "Je m'inscris à la newsletter"; $('fail').hidden = false; }
+  }catch(e){ btn.disabled = false; btn.textContent = "Recevoir les conseils Jambo"; $('fail').hidden = false; }
 };
 </script>
 </body>
