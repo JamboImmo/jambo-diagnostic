@@ -1,0 +1,7 @@
+{
+  "moisTaux": "novembre 2026",
+  "taux": { "15": 3.56, "20": 3.76, "25": 3.85 },
+  "moisPrix": "octobre 2026",
+  "prix": [3700, 2100, 1400],
+  "rendementBrut": 5
+}
