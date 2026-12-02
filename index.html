@@ -1302,7 +1302,7 @@ function renderResult(cls, d, payload, r){
     }
   } else {
     next.innerHTML = '<span class="next-t">Prochaine étape</span>' +
-                     '<span class="next-d">On fait le point sur ton profil et on vérifie ensemble si on peut prendre ton projet en charge.</span>';
+                     '<span class="next-d">' + (key === 'B' ? "On voit ensemble comment réaliser ton projet, dans les meilleures conditions et les meilleurs délais." : "On fait le point sur ton profil et on vérifie ensemble si on peut prendre ton projet en charge.") + '</span>';
     next.hidden = false;
     cta.textContent = "Réserver mon appel gratuit";
     cta.href = CONFIG.urlRdv ||
