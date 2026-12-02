@@ -541,6 +541,8 @@ const CONFIG = {
 
   // ▸ URL qui reçoit les leads (webhook Zapier, etc.). Envoi en POST JSON. "" = mode TEST.
   formEndpoint: "https://hooks.zapier.com/hooks/catch/22852039/D4UzGC4UiYnS24K6/",
+  // ▸ Compteur anonyme (visites, simulateur démarré, formulaire atteint). Aucune donnée personnelle, aucun cookie.
+  compteurEndpoint: "https://hooks.zapier.com/hooks/catch/22852039/w1tAMqh3JG2Zsw0F/",
   // ▸ Prise de rendez-vous (profils A et B). Si vide : lien e-mail de secours.
   urlRdv: "https://calendly.com/contact-jamboimmo/demarrer-mon-projet-immobilier",
   // ▸ Newsletter / ateliers immo (profil C). Si vide : lien e-mail de secours.
@@ -854,6 +856,7 @@ function nextQuestion(){
       $('pill').hidden = false;
     } else { $('pill').hidden = true; }
     show('stepCoords');
+    track('coords');
     $('fname').focus({ preventScroll:true });
   }
 }
@@ -864,6 +867,7 @@ $('coordsBack').addEventListener('click', () => { qIdx = actives().length - 1; s
 /* Bouton « Commencer mon projet immobilier » : jamais bloqué */
 $('ctaStart').addEventListener('click', () => {
   $('projet').hidden = false;
+  track('demarre');
   show('stepQuiz');
   renderQuestion();
   $('projet').scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block:'start' });
@@ -1144,6 +1148,18 @@ async function sendLead(payload, essai){
   }
 }
 
+/* Compteur anonyme : une seule fois par étape et par chargement de page, sans cookie ni stockage, ni donnée personnelle.
+   Seuls l'étape atteinte et le code ?v= du lien sont envoyés. Désactivé si le navigateur envoie « Do Not Track ». */
+const _tracked = {};
+function track(t){
+  try{
+    if (!CONFIG.compteurEndpoint || _tracked[t] || navigator.doNotTrack === '1') return;
+    _tracked[t] = true;
+    const b = new URLSearchParams(); b.set('t', t); b.set('v', sourceVideo());
+    fetch(CONFIG.compteurEndpoint, { method:'POST', body:b, keepalive:true }).catch(()=>{});
+  }catch(e){}
+}
+
 /* À l'ouverture de la page : renvoie les fiches restées en attente lors d'une visite précédente */
 function flushPending(){
   if (!CONFIG.formEndpoint) return;
@@ -1333,6 +1349,7 @@ function renderResult(cls, d, payload, r){
 /* premier rendu */
 render();
 flushPending();
+track('visite');
 </script>
 </body>
 </html>
