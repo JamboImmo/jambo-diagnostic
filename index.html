@@ -268,6 +268,8 @@
   .res-list li::before{content:"";position:absolute;left:4px;top:19px;width:9px;height:9px;border-radius:50%;background:var(--blue);}
   .res-actions{max-width:420px;}
   .res-sub2{font-size:13px;color:var(--ink-soft);margin:10px 0 0;}
+  .res-mail{font-size:13px;color:var(--ink-soft);margin:14px 0 0;padding:10px 14px;background:var(--tint);border-radius:12px;line-height:1.45;}
+  .res-mail b{color:var(--ink);word-break:break-all;}
 
   /* les 3 blocs : image au-dessus, texte court dessous */
   .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0 4px;}
@@ -507,6 +509,7 @@
         <a class="cta ghost" id="resCta2" target="_blank" rel="noopener" hidden></a>
       </div>
       <p class="res-sub2" id="resSub"></p>
+      <p class="res-mail" id="resMail" hidden></p>
       <div class="testbox" id="testBox" hidden></div>
     </div>
   </section>
@@ -1307,6 +1310,14 @@ function renderResult(cls, d, payload, r){
     $('resSub').textContent = "";
   }
   $('resSub').hidden = !$('resSub').textContent;
+
+  /* Rappel : le diagnostic part par e-mail, penser aux spams / promotions */
+  const rm = $('resMail');
+  if (CONFIG.formEndpoint && payload.email){
+    const em = String(payload.email).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    rm.innerHTML = '📩 Ton diagnostic est envoyé à <b>' + em + '</b>. Rien reçu ? Regarde dans tes spams ou tes promotions.';
+    rm.hidden = false;
+  } else { rm.hidden = true; }
 
 
   const tb = $('testBox');
