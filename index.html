@@ -110,6 +110,12 @@
     padding:12px 14px;transition:border-color .15s, box-shadow .15s;
     -moz-appearance:textfield;appearance:textfield;
   }
+  select.src{
+    width:100%;font-family:inherit;font-size:16px;color:var(--ink);
+    background:var(--white);border:1.5px solid var(--line);border-radius:11px;
+    padding:12px 14px;transition:border-color .15s, box-shadow .15s;
+  }
+  select.src:focus{outline:none;border-color:var(--blue-deep);box-shadow:0 0 0 4px rgba(46,111,199,.14);}
   input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
   input[type="text"]:focus,input[type="number"]:focus,input[type="email"]:focus,input[type="tel"]:focus{
     outline:none;border-color:var(--blue-deep);
@@ -464,6 +470,20 @@
           <input type="tel" id="phone" autocomplete="tel" placeholder="06 12 34 56 78" />
           <span class="err" data-for="phone">Vérifie ton numéro (ou laisse le champ vide).</span>
         </div>
+      </div>
+
+      <div class="field" style="margin-top:14px;">
+        <label class="lab" for="source_declaree">Comment as-tu connu Jambo Immo ?</label>
+        <select id="source_declaree" class="src">
+          <option value="">Choisis une réponse</option>
+          <option value="TikTok">TikTok</option>
+          <option value="Instagram">Instagram</option>
+          <option value="Facebook">Facebook</option>
+          <option value="LinkedIn">LinkedIn</option>
+          <option value="Événement">Événement</option>
+          <option value="Bouche à oreille">Bouche à oreille</option>
+          <option value="Autre">Autre</option>
+        </select>
       </div>
 
       <label class="consent">
@@ -1190,6 +1210,7 @@ $('revealBtn').addEventListener('click', () => {
     consentement_newsletter: false,
     website: $('website').value,   /* champ piège anti-robots : toujours vide pour un humain */
     source_video: sourceVideo(),
+    source_declaree: $('source_declaree').value,
     profil: cls.key, profil_nom: PROFILS[cls.key].nom, raisons: cls.reasons.join(','),
     peut_emprunter: d.budget >= CONFIG.budgetMin,
     pret_a_agir: (d.horizon === '6' || d.horizon === '12'),
